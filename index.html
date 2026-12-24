@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Sofi — Nuestra Navidad ❤️</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600&family=Quicksand:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --bg-night: #0b1021;
+      --bg-wine: #2b0f1e;
+      --gold: #f6c96b;
+      --gold-soft: #fde7a8;
+      --cream: #fff6e9;
+      --cherry: #c82e46;
+      --cherry-dark: #8f1d30;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Quicksand', sans-serif;
+      color: var(--cream);
+      background:
+        radial-gradient(circle at 18% 12%, rgba(200, 46, 70, 0.22), transparent 42%),
+        radial-gradient(circle at 84% 20%, rgba(246, 201, 107, 0.14), transparent 38%),
+        radial-gradient(circle at 50% 85%, rgba(200, 46, 70, 0.18), transparent 50%),
+        linear-gradient(165deg, #090d1b 0%, #15142b 42%, #290e1d 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-serif-romantic {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .font-pixel {
+      font-family: 'VT323', monospace;
+    }
+
+    /* Canvases fijos de nieve y confeti */
+    #snow-canvas,
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #snow-canvas {
+      z-index: 1;
+    }
+    #confetti-canvas {
+      z-index: 60;
+    }
+
+    main, header, footer {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Glass cards cálidas */
+    .glass-card {
+      background: rgba(255, 246, 233, 0.06);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(246, 201, 107, 0.22);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Luces navideñas decorativas superiores */
+    .fairy-lights {
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      width: 100%;
+      height: 36px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 30;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .fairy-bulb {
+      width: 10px;
+      height: 14px;
+      border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+      margin-top: 8px;
+      animation: twinkle 2.4s infinite ease-in-out;
+    }
+    .fairy-bulb:nth-child(odd) {
+      background: #ffd97d;
+      box-shadow: 0 0 12px 3px rgba(255, 217, 125, 0.8);
+    }
+    .fairy-bulb:nth-child(even) {
+      background: #ff6b81;
+      box-shadow: 0 0 12px 3px rgba(255, 107, 129, 0.8);
+      animation-delay: 1.1s;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.45; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.1); }
+    }
+
+    /* Animaciones suaves de aparición */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Polaroids */
+    .polaroid {
+      background: #fff9f1;
+      color: #2c1e1e;
+      padding: 12px 12px 22px 12px;
+      border-radius: 6px;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      position: relative;
+    }
+    .polaroid:hover {
+      transform: rotate(0deg) scale(1.04) translateY(-6px) !important;
+      box-shadow: 0 26px 48px rgba(0, 0, 0, 0.55), 0 0 22px rgba(246, 201, 107, 0.25);
+      z-index: 10;
+    }
+    .tape {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-3deg);
+      width: 78px;
+      height: 22px;
+      background: rgba(246, 201, 107, 0.58);
+      border: 1px dashed rgba(255, 255, 255, 0.45);
+      backdrop-filter: blur(2px);
+      border-radius: 2px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Logros estilo Minecraft retro */
+    .mc-card {
+      background: linear-gradient(180deg, #2d2520 0%, #1e1815 100%);
+      border: 3px solid #6e583b;
+      box-shadow: inset 0 2px 0 rgba(255, 232, 179, 0.25), 0 8px 20px rgba(0, 0, 0, 0.45);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .mc-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+    }
+
+    /* Cofre interactivo */
+    .chest-lid {
+      transform-origin: bottom center;
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .chest-open .chest-lid {
+      transform: rotateX(115deg) translateY(-10px);
+    }
+    .vouchers-panel {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.8s ease, opacity 0.6s ease;
+    }
+    .vouchers-panel.open {
+      max-height: 1200px;
+      opacity: 1;
+    }
+
+    /* Árbol de Navidad y esferas */
+    .ornament {
+      cursor: pointer;
+      transition: transform 0.25s ease, filter 0.35s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .ornament:hover {
+      transform: scale(1.2);
+    }
+    .ornament.lit {
+      filter: drop-shadow(0 0 10px #ffd97d) drop-shadow(0 0 20px #ffaa00);
+    }
+
+    /* Barras de estadísticas */
+    .stat-fill {
+      width: 0%;
+      transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Sobre de carta */
+    .letter-paper {
+      background: linear-gradient(180deg, #fff8ee 0%, #f9ebd6 100%);
+      color: #362222;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-300/30 selection:text-amber-100">
+
+  <!-- Canvases de fondo (nieve y confeti) -->
+  <canvas id="snow-canvas"></canvas>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Guirnalda de luces navideñas -->
+  <div class="fairy-lights" aria-hidden="true">
+    <span class="fairy-bulb"></span><span class="fairy-bulb"></span><span class="fairy-bulb"></span>
+    <span class="fairy-bulb"></span><span class="fairy-bulb"></span><span class="fairy-bulb"></span>
+    <span class="fairy-bulb"></span><span class="fairy-bulb"></span><span class="fairy-bulb"></span>
+    <span class="fairy-bulb"></span><span class="fairy-bulb"></span><span class="fairy-bulb"></span>
+    <span class="fairy-bulb"></span><span class="fairy-bulb"></span>
+  </div>
+
+  <!-- 1. PORTADA / HERO ROMÁNTICO -->
+  <header class="min-h-screen flex flex-col items-center justify-center text-center px-6 pt-16 pb-12">
+    <div class="max-w-3xl mx-auto">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-300/10 border border-amber-300/30 text-amber-200 text-sm mb-6 tracking-wide">
+        <span>✨</span>
+        <span>Edición Especial de Navidad</span>
+        <span>🎄</span>
+      </div>
+
+      <h1 class="font-serif-romantic text-4xl sm:text-6xl md:text-7xl font-bold text-[#fff6e9] leading-tight drop-shadow-[0_4px_24px_rgba(246,201,107,0.28)]">
+        Feliz Navidad, Mi Reina <span class="text-rose-400">❤️</span>
+      </h1>
+
+      <p class="mt-6 text-lg sm:text-xl text-amber-100/90 max-w-xl mx-auto font-medium leading-relaxed">
+        Un rincón hecho solo para nosotros dos (de Juanda).
+      </p>
+
+      <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a
+          href="#citas"
+          class="px-8 py-3.5 rounded-full bg-gradient-to-r from-[#c82e46] to-[#9b1c31] hover:from-[#da3852] hover:to-[#b02239] text-white font-bold shadow-[0_10px_30px_rgba(200,46,70,0.45)] border border-amber-200/30 transition transform hover:-translate-y-0.5 active:translate-y-0"
+        >
+          Empezar el recorrido ✨
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-16 animate-bounce text-amber-200/70 text-sm">
+      Desliza suavemente hacia abajo ↓
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-5 sm:px-8 space-y-24 pb-24">
+
+    <!-- 2. NUESTRAS CITAS (DESTACADO LITERARIO) -->
+    <section id="citas" class="reveal scroll-mt-20">
+      <div class="glass-card rounded-3xl p-8 sm:p-12 md:p-16 text-center relative overflow-hidden">
+        <div class="absolute top-4 left-6 text-5xl text-amber-300/20 font-serif-romantic select-none">“</div>
+        <div class="absolute bottom-2 right-6 text-5xl text-amber-300/20 font-serif-romantic select-none">”</div>
+
+        <p class="uppercase tracking-[0.25em] text-amber-300/80 text-xs font-bold mb-6">
+          Para nosotros dos
+        </p>
+
+        <blockquote class="font-serif-romantic italic text-2xl sm:text-3xl md:text-4xl text-[#fff6e9] leading-relaxed max-w-3xl mx-auto">
+          "Ella es más yo que yo. De lo que estén hechas nuestras almas, la suya y la mía son iguales."
+        </blockquote>
+        <p class="mt-4 text-amber-300 font-semibold tracking-wide">— Emily Brontë</p>
+
+        <div class="w-24 h-px bg-gradient-to-r from-transparent via-amber-300/60 to-transparent mx-auto my-8"></div>
+
+        <p class="font-serif-romantic text-lg sm:text-xl text-rose-100/90 max-w-2xl mx-auto leading-relaxed">
+          "En cualquier vida, en cualquier universo y en cualquier canción, mi alma siempre va a reconocer a la tuya como su hogar."
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. GALERÍA DE POLAROIDS -->
+    <section id="galeria" class="reveal scroll-mt-20">
+      <div class="text-center mb-10">
+        <h2 class="font-serif-romantic text-3xl sm:text-4xl font-bold text-amber-100">
+          Nuestra Galería de Polaroids 📸
+        </h2>
+        <p class="mt-3 text-amber-100/75 max-w-xl mx-auto">
+          Cuatro pedacitos de felicidad que guardo siempre conmigo.
+        </p>
+
+        <!-- Botón discreto para cargar fotos locales -->
+        <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+          <label class="cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white/15 border border-amber-200/30 text-amber-100 text-xs sm:text-sm font-semibold transition">
+            <span>📂</span>
+            <span>Cargar tus 4 fotos</span>
+            <input id="multi-photo-input" type="file" accept="image/*" multiple class="hidden" />
+          </label>
+          <span class="text-[11px] text-amber-100/55">
+            (O toca cualquier polaroid para cambiar su foto)
+          </span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-7 items-start">
+        <!-- Polaroid 1 -->
+        <figure class="polaroid -rotate-2 cursor-pointer" data-index="0" title="Toca para elegir foto 1">
+          <div class="tape"></div>
+          <div class="aspect-[4/5] w-full overflow-hidden rounded-sm bg-[#2b1a23]">
+            <img id="photo-0" src="assets/foto1.jpg" alt="Selfie navideña con diadema de reno" class="w-full h-full object-cover" />
+          </div>
+          <figcaption class="mt-3 text-center text-sm font-semibold text-[#3a2626] leading-snug">
+            Con tus cachitos de reno y esa carita que me derrite
+          </figcaption>
+          <input type="file" accept="image/*" class="hidden single-photo-input" data-index="0" />
+        </figure>
+
+        <!-- Polaroid 2 -->
+        <figure class="polaroid rotate-2 sm:mt-4 cursor-pointer" data-index="1" title="Toca para elegir foto 2">
+          <div class="tape" style="transform: translateX(-50%) rotate(4deg);"></div>
+          <div class="aspect-[4/5] w-full overflow-hidden rounded-sm bg-[#2b1a23]">
+            <img id="photo-1" src="assets/foto2.jpg" alt="Selfie en el espejo con galletas de chocolate y red velvet" class="w-full h-full object-cover" />
+          </div>
+          <figcaption class="mt-3 text-center text-sm font-semibold text-[#3a2626] leading-snug">
+            Galletas, espejo y nosotros siendo felices
+          </figcaption>
+          <input type="file" accept="image/*" class="hidden single-photo-input" data-index="1" />
+        </figure>
+
+        <!-- Polaroid 3 -->
+        <figure class="polaroid -rotate-1 cursor-pointer" data-index="2" title="Toca para elegir foto 3">
+          <div class="tape"></div>
+          <div class="aspect-[4/5] w-full overflow-hidden rounded-sm bg-[#2b1a23]">
+            <img id="photo-2" src="assets/foto3.jpg" alt="Selfie con gafas de sol en Sunbox" class="w-full h-full object-cover" />
+          </div>
+          <figcaption class="mt-3 text-center text-sm font-semibold text-[#3a2626] leading-snug">
+            Nuestro nivel de estilo con gafas en modo prueba
+          </figcaption>
+          <input type="file" accept="image/*" class="hidden single-photo-input" data-index="2" />
+        </figure>
+
+        <!-- Polaroid 4 -->
+        <figure class="polaroid rotate-3 sm:mt-4 cursor-pointer" data-index="3" title="Toca para elegir foto 4">
+          <div class="tape" style="transform: translateX(-50%) rotate(-5deg);"></div>
+          <div class="aspect-[4/5] w-full overflow-hidden rounded-sm bg-[#2b1a23]">
+            <img id="photo-3" src="assets/foto4.jpg" alt="Foto frente a la montaña rusa verde en Salitre Mágico" class="w-full h-full object-cover" />
+          </div>
+          <figcaption class="mt-3 text-center text-sm font-semibold text-[#3a2626] leading-snug">
+            Aventuras y adrenalina contigo en Salitre Mágico
+          </figcaption>
+          <input type="file" accept="image/*" class="hidden single-photo-input" data-index="3" />
+        </figure>
+      </div>
+    </section>
+
+    <!-- 4. NUESTRA PLAYLIST (SPOTIFY EMBEDS) -->
+    <section id="playlist" class="reveal scroll-mt-20">
+      <div class="text-center mb-10">
+        <h2 class="font-serif-romantic text-3xl sm:text-4xl font-bold text-amber-100">
+          Las canciones que suenan a nosotros 🎵
+        </h2>
+        <p class="mt-3 text-amber-100/75 max-w-xl mx-auto">
+          Dale play mientras recorres este rinconcito navideño.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Canción 1 -->
+        <div class="glass-card rounded-2xl p-4 flex flex-col gap-3">
+          <iframe
+            style="border-radius:12px"
+            src="https://open.spotify.com/embed/track/7ulDhf05iMrq4IFWNbTrbI?utm_source=generator&theme=0"
+            width="100%"
+            height="152"
+            frameborder="0"
+            allowfullscreen=""
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy"
+            title="Se Vienen Cositas - Rawayana"
+          ></iframe>
+          <div class="flex items-center justify-between px-1">
+            <div>
+              <p class="font-bold text-amber-100 text-sm">Se Vienen Cositas</p>
+              <p class="text-xs text-amber-100/65">Rawayana</p>
+            </div>
+            <a
+              href="https://open.spotify.com/intl-es/track/7ulDhf05iMrq4IFWNbTrbI?si=29c20fcdca2a44dd"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-3 py-1.5 rounded-full bg-[#1DB954]/20 hover:bg-[#1DB954]/35 border border-[#1DB954]/50 text-[#7ff0a4] text-xs font-bold transition"
+            >
+              Abrir en Spotify
+            </a>
+          </div>
+        </div>
+
+        <!-- Canción 2 -->
+        <div class="glass-card rounded-2xl p-4 flex flex-col gap-3">
+          <iframe
+            style="border-radius:12px"
+            src="https://open.spotify.com/embed/track/03E4111ppLF3qUQme0Sw70?utm_source=generator&theme=0"
+            width="100%"
+            height="152"
+            frameborder="0"
+            allowfullscreen=""
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy"
+            title="Cimarrón - Rawayana, Joaquina"
+          ></iframe>
+          <div class="flex items-center justify-between px-1">
+            <div>
+              <p class="font-bold text-amber-100 text-sm">Cimarrón</p>
+              <p class="text-xs text-amber-100/65">Rawayana, Joaquina</p>
+            </div>
+            <a
+              href="https://open.spotify.com/intl-es/track/03E4111ppLF3qUQme0Sw70?si=d6e5f4e2ffea4b79"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-3 py-1.5 rounded-full bg-[#1DB954]/20 hover:bg-[#1DB954]/35 border border-[#1DB954]/50 text-[#7ff0a4] text-xs font-bold transition"
+            >
+              Abrir en Spotify
+            </a>
+          </div>
+        </div>
+
+        <!-- Canción 3 -->
+        <div class="glass-card rounded-2xl p-4 flex flex-col gap-3">
+          <iframe
+            style="border-radius:12px"
+            src="https://open.spotify.com/embed/track/0PY1qmeW7TlrvMQIRTIbZp?utm_source=generator&theme=0"
+            width="100%"
+            height="152"
+            frameborder="0"
+            allowfullscreen=""
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy"
+            title="FULL TIME - Marc Seguí, Rawayana"
+          ></iframe>
+          <div class="flex items-center justify-between px-1">
+            <div>
+              <p class="font-bold text-amber-100 text-sm">FULL TIME</p>
+              <p class="text-xs text-amber-100/65">Marc Seguí, Rawayana</p>
+            </div>
+            <a
+              href="https://open.spotify.com/intl-es/track/0PY1qmeW7TlrvMQIRTIbZp?si=374e62f9a3554f1c"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-3 py-1.5 rounded-full bg-[#1DB954]/20 hover:bg-[#1DB954]/35 border border-[#1DB954]/50 text-[#7ff0a4] text-xs font-bold transition"
+            >
+              Abrir en Spotify
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MODO SURVIVAL: LOGROS Y COFRE DE VALES -->
+    <section id="survival" class="reveal scroll-mt-20">
+      <div class="text-center mb-10">
+        <p class="font-pixel text-amber-300 text-2xl tracking-wider mb-1">⚔️ MODO SURVIVAL: CO-OP</p>
+        <h2 class="font-serif-romantic text-3xl sm:text-4xl font-bold text-amber-100">
+          Logros Desbloqueados & Cofre de Cupones
+        </h2>
+      </div>
+
+      <!-- 4 Logros -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+        <div class="mc-card rounded-xl p-4 flex items-start gap-3">
+          <div class="text-3xl shrink-0">🎢</div>
+          <div>
+            <p class="font-pixel text-amber-300 text-lg leading-none">Logro desbloqueado</p>
+            <p class="text-sm font-bold text-amber-50 mt-1">Primer día de Salitre Mágico</p>
+          </div>
+        </div>
+        <div class="mc-card rounded-xl p-4 flex items-start gap-3">
+          <div class="text-3xl shrink-0">✨</div>
+          <div>
+            <p class="font-pixel text-amber-300 text-lg leading-none">Logro desbloqueado</p>
+            <p class="text-sm font-bold text-amber-50 mt-1">La granja de XP en las alturas</p>
+          </div>
+        </div>
+        <div class="mc-card rounded-xl p-4 flex items-start gap-3">
+          <div class="text-3xl shrink-0">🏓</div>
+          <div>
+            <p class="font-pixel text-amber-300 text-lg leading-none">Logro desbloqueado</p>
+            <p class="text-sm font-bold text-amber-50 mt-1">Maestros del ping pong</p>
+          </div>
+        </div>
+        <div class="mc-card rounded-xl p-4 flex items-start gap-3">
+          <div class="text-3xl shrink-0">📞</div>
+          <div>
+            <p class="font-pixel text-amber-300 text-lg leading-none">Logro desbloqueado</p>
+            <p class="text-sm font-bold text-amber-50 mt-1">Nuestras llamadas eternas</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cofre interactivo -->
+      <div class="glass-card rounded-3xl p-6 sm:p-10 text-center">
+        <button
+          id="chest-btn"
+          type="button"
+          class="group inline-flex flex-col items-center gap-3 focus:outline-none"
+          aria-expanded="false"
+        >
+          <div id="chest-visual" class="relative w-32 h-24 mx-auto cursor-pointer transition-transform group-hover:scale-105">
+            <!-- Tapa del cofre -->
+            <div class="chest-lid absolute inset-x-0 top-0 h-11 rounded-t-md bg-gradient-to-b from-[#a06732] to-[#7c4c21] border-4 border-[#4b2d12] flex items-end justify-center">
+              <div class="w-6 h-5 bg-amber-300 border-2 border-amber-700 rounded-sm translate-y-2 shadow"></div>
+            </div>
+            <!-- Base del cofre -->
+            <div class="absolute inset-x-0 bottom-0 h-14 rounded-b-md bg-gradient-to-b from-[#8c5828] to-[#5e3716] border-4 border-[#4b2d12] shadow-xl"></div>
+          </div>
+          <span id="chest-label" class="font-pixel text-2xl text-amber-300 tracking-wide">
+            [ Haz clic para abrir tu cofre de Navidad ]
+          </span>
+        </button>
+
+        <!-- Vales canjeables -->
+        <div id="vouchers-panel" class="vouchers-panel mt-8">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left max-w-3xl mx-auto">
+            <div class="rounded-2xl bg-amber-50/10 border border-amber-300/40 p-4 flex items-center gap-4">
+              <span class="text-3xl">🍪</span>
+              <div>
+                <p class="font-pixel text-amber-300 text-lg">CUPON #01</p>
+                <p class="font-bold text-amber-50">Un café con galleta o postre</p>
+                <p class="text-xs text-amber-100/70">Válido cuando se te antoje algo dulce.</p>
+              </div>
+            </div>
+            <div class="rounded-2xl bg-amber-50/10 border border-amber-300/40 p-4 flex items-center gap-4">
+              <span class="text-3xl">🏓</span>
+              <div>
+                <p class="font-pixel text-amber-300 text-lg">CUPON #02</p>
+                <p class="font-bold text-amber-50">Una revancha de ping pong</p>
+                <p class="text-xs text-amber-100/70">Prometo darlo todo (y dejarte celebrar).</p>
+              </div>
+            </div>
+            <div class="rounded-2xl bg-amber-50/10 border border-amber-300/40 p-4 flex items-center gap-4">
+              <span class="text-3xl">🎬</span>
+              <div>
+                <p class="font-pixel text-amber-300 text-lg">CUPON #03</p>
+                <p class="font-bold text-amber-50">Una noche de pelis y manta</p>
+                <p class="text-xs text-amber-100/70">Tú eliges la película y el plan.</p>
+              </div>
+            </div>
+            <div class="rounded-2xl bg-amber-50/10 border border-amber-300/40 p-4 flex items-center gap-4">
+              <span class="text-3xl">🤗</span>
+              <div>
+                <p class="font-pixel text-amber-300 text-lg">CUPON #04</p>
+                <p class="font-bold text-amber-50">Un abrazo eterno</p>
+                <p class="text-xs text-amber-100/70">Canjeable siempre que me extrañes.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ÁRBOL DE NAVIDAD INTERACTIVO -->
+    <section id="arbol" class="reveal scroll-mt-20">
+      <div class="glass-card rounded-3xl p-6 sm:p-10 text-center">
+        <h2 class="font-serif-romantic text-3xl sm:text-4xl font-bold text-amber-100">
+          Árbol de Navidad: Razones por las que te amo 🎄
+        </h2>
+        <p class="mt-2 text-amber-100/75">
+          Toca las 8 esferas para encender el árbol y descubrir cada razón.
+        </p>
+
+        <div class="mt-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-300/15 border border-amber-300/35 text-amber-200 font-bold text-sm">
+          <span>✨</span>
+          <span id="lights-counter">0/8 luces encendidas</span>
+        </div>
+
+        <div class="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+          <!-- Árbol SVG -->
+          <div class="flex justify-center">
+            <svg viewBox="0 0 320 380" class="w-full max-w-[300px] h-auto drop-shadow-[0_14px_28px_rgba(0,0,0,0.45)]">
+              <!-- Estrella -->
+              <polygon points="160,12 170,38 198,38 175,54 184,80 160,64 136,80 145,54 122,38 150,38" fill="#f6c96b" class="drop-shadow-[0_0_12px_rgba(246,201,107,0.85)]"/>
+              <!-- Capas del pino -->
+              <polygon points="160,56 78,155 242,155" fill="#184e3b" />
+              <polygon points="160,115 58,235 262,235" fill="#144333" />
+              <polygon points="160,175 38,318 282,318" fill="#0f3628" />
+              <!-- Tronco -->
+              <rect x="138" y="318" width="44" height="44" rx="4" fill="#5e3716" />
+
+              <!-- 8 Esferas clicables -->
+              <circle class="ornament" data-reason="0" cx="160" cy="112" r="13" fill="#6b7280" stroke="#fde7a8" stroke-width="2" />
+              <circle class="ornament" data-reason="1" cx="122" cy="150" r="13" fill="#6b7280" stroke="#fde7a8" stroke-width="2" />
+              <circle class="ornament" data-reason="2" cx="198" cy="154" r="13" fill="#6b7280" stroke="#fde7a8" stroke-width="2" />
+              <circle class="ornament" data-reason="3" cx="105" cy="212" r="14" fill="#6b7280" stroke="#fde7a8" stroke-width="2" />
+              <circle class="ornament" data-reason="4" cx="165" cy="218" r="14" fill="#6b7280" stroke="#fde7a8" stroke-width="2" />
+              <circle class="ornament" data-reason="5" cx="218" cy="214" r="13" fill="#6b7280" stroke="#fde7a8" stroke-width="2" />
+              <circle class="ornament" data-reason="6" cx="112" cy="282" r="14" fill="#6b7280" stroke="#fde7a8" stroke-width="2" />
+              <circle class="ornament" data-reason="7" cx="206" cy="284" r="14" fill="#6b7280" stroke="#fde7a8" stroke-width="2" />
+            </svg>
+          </div>
+
+          <!-- Panel de razón actual y pregunta final -->
+          <div class="space-y-6">
+            <div class="rounded-2xl bg-white/10 border border-amber-200/30 p-6 min-h-[140px] flex flex-col justify-center">
+              <p id="reason-badge" class="text-xs uppercase tracking-widest text-amber-300 font-bold mb-2">
+                Toca una esfera para empezar
+              </p>
+              <p id="reason-text" class="font-serif-romantic text-xl sm:text-2xl text-amber-50 leading-relaxed">
+                Cada luz guarda algo que me encanta de ti ✨
+              </p>
+            </div>
+
+            <!-- Pregunta final (se desbloquea al completar 8/8) -->
+            <div id="final-question-box" class="hidden rounded-2xl bg-gradient-to-br from-[#c82e46]/30 to-amber-400/15 border border-amber-300/50 p-6 space-y-4">
+              <p class="font-serif-romantic text-2xl font-bold text-amber-100">
+                ¿Por mas navidades juntitos por siempre? ❤️
+              </p>
+              <div class="flex flex-wrap items-center justify-center gap-4 relative min-h-[52px]">
+                <button
+                  id="yes-btn"
+                  type="button"
+                  class="px-6 py-2.5 rounded-full bg-amber-300 hover:bg-amber-200 text-[#2b0f1e] font-bold shadow-lg transition transform hover:scale-105"
+                >
+                  ¡Obvio que sí! 💖
+                </button>
+                <button
+                  id="no-btn"
+                  type="button"
+                  class="px-5 py-2.5 rounded-full bg-white/15 border border-white/30 text-amber-50 font-semibold transition-transform duration-150"
+                >
+                  Déjame pensarlo
+                </button>
+              </div>
+              <p id="yes-message" class="hidden text-amber-200 font-semibold text-base">
+                ¡Sabía que dirías que sí! Prometo hacerla aún más bonita contigo ✨
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. EL MANUAL OFICIAL: ESTADÍSTICAS + MINI-QUIZ -->
+    <section id="manual" class="reveal scroll-mt-20">
+      <div class="text-center mb-10">
+        <h2 class="font-serif-romantic text-3xl sm:text-4xl font-bold text-amber-100">
+          El Manual Oficial de Juanda y Sofi 📊
+        </h2>
+        <p class="mt-2 text-amber-100/75">
+          Estadísticas científicamente comprobadas y un mini-quiz rápido.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Estadísticas -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-5">
+          <h3 class="font-serif-romantic text-2xl font-bold text-amber-200 mb-4">Nuestras estadísticas</h3>
+
+          <div>
+            <div class="flex justify-between text-sm font-semibold mb-1.5">
+              <span>Niveles de sueño en llamadas</span>
+              <span class="text-amber-300">100%</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-white/10 overflow-hidden">
+              <div class="stat-fill h-full rounded-full bg-gradient-to-r from-amber-300 to-rose-400" data-width="100%"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-sm font-semibold mb-1.5">
+              <span>Ganas de verte</span>
+              <span class="text-amber-300">∞</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-white/10 overflow-hidden">
+              <div class="stat-fill h-full rounded-full bg-gradient-to-r from-rose-400 to-amber-300" data-width="100%"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-sm font-semibold mb-1.5">
+              <span>Antojos de dulce pendientes</span>
+              <span class="text-amber-300">99%</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-white/10 overflow-hidden">
+              <div class="stat-fill h-full rounded-full bg-gradient-to-r from-amber-300 to-[#c82e46]" data-width="99%"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-sm font-semibold mb-1.5">
+              <span>Química en modo Survival</span>
+              <span class="text-amber-300">10/10</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-white/10 overflow-hidden">
+              <div class="stat-fill h-full rounded-full bg-gradient-to-r from-emerald-400 to-amber-300" data-width="100%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mini-Quiz -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <h3 class="font-serif-romantic text-2xl font-bold text-amber-200 mb-4">Mini-Quiz de nosotros</h3>
+            <div id="quiz-container" class="space-y-4">
+              <p id="quiz-question" class="text-lg font-semibold text-amber-50"></p>
+              <div id="quiz-options" class="grid grid-cols-1 gap-2.5"></div>
+              <p id="quiz-feedback" class="text-sm text-amber-200 min-h-[24px] font-medium"></p>
+            </div>
+          </div>
+          <div class="mt-4 flex items-center justify-between text-xs text-amber-100/60">
+            <span id="quiz-progress">Pregunta 1 de 3</span>
+            <button id="quiz-next-btn" type="button" class="hidden px-4 py-1.5 rounded-full bg-amber-300 text-[#2b0f1e] font-bold hover:bg-amber-200 transition">
+              Siguiente →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CARTA SECRETA DE NAVIDAD -->
+    <section id="carta" class="reveal scroll-mt-20">
+      <div class="text-center">
+        <button
+          id="open-letter-btn"
+          type="button"
+          class="px-8 py-4 rounded-2xl bg-gradient-to-r from-[#fff6e9] to-[#f6dca8] text-[#2b0f1e] font-serif-romantic text-xl sm:text-2xl font-bold shadow-[0_14px_40px_rgba(246,201,107,0.35)] hover:scale-105 transition transform"
+        >
+          Ábrelo en Navidad 💌
+        </button>
+      </div>
+
+      <div id="letter-container" class="hidden mt-8 max-w-2xl mx-auto letter-paper rounded-2xl p-8 sm:p-12 border border-amber-300/60 relative">
+        <div class="flex items-center justify-between mb-6 border-b border-[#362222]/15 pb-3">
+          <span class="font-serif-romantic italic text-lg font-bold text-[#8f1d30]">Para Sofi, con todo mi corazón</span>
+          <button
+            id="show-full-letter-btn"
+            type="button"
+            class="text-xs px-3 py-1 rounded-full bg-[#8f1d30]/10 hover:bg-[#8f1d30]/20 text-[#8f1d30] font-semibold transition"
+          >
+            Mostrar todo
+          </button>
+        </div>
+        <div id="letter-text" class="font-serif-romantic text-base sm:text-lg leading-relaxed whitespace-pre-line min-h-[180px]"></div>
+        <p class="mt-6 text-right font-serif-romantic italic font-bold text-[#8f1d30]">— Tu Juanda ❤️</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="text-center pb-12 px-6 text-amber-100/60 text-sm">
+    Hecho con mucho amor, música y luces cálidas para Sofi · Feliz Navidad ✨
+  </footer>
+
+  <script>
+    /* ==========================================
+       1. RESPALDO ILUSTRADO PARA POLAROIDS
+       ========================================== */
+    const fallbackSvgs = [
+      { emoji: '🦌', label: 'Foto 1 · Cachitos de reno', bg1: '#5c1f35', bg2: '#231325' },
+      { emoji: '🍪', label: 'Foto 2 · Galletas y espejo', bg1: '#6e4526', bg2: '#2c1816' },
+      { emoji: '🕶️', label: 'Foto 3 · Gafas en Sunbox', bg1: '#1e3c5c', bg2: '#131d33' },
+      { emoji: '🎢', label: 'Foto 4 · Salitre Mágico', bg1: '#1b5441', bg2: '#102925' }
+    ];
+
+    function makeFallbackDataUrl({ emoji, label, bg1, bg2 }) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${bg1}"/>
+              <stop offset="100%" stop-color="${bg2}"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="500" fill="url(#g)"/>
+          <circle cx="200" cy="210" r="95" fill="rgba(255,255,255,0.08)"/>
+          <text x="200" y="232" font-size="96" text-anchor="middle">${emoji}</text>
+          <text x="200" y="345" font-family="sans-serif" font-size="22" font-weight="bold" fill="#fff6e9" text-anchor="middle">${label}</text>
+          <text x="200" y="380" font-family="sans-serif" font-size="14" fill="#fde7a8" text-anchor="middle">Toca para cargar tu foto local</text>
+        </svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    // Asignar fallback si assets/fotoX.webp no está disponible
+    for (let i = 0; i < 4; i++) {
+      const img = document.getElementById(`photo-${i}`);
+      img.addEventListener('error', () => {
+        if (!img.dataset.fallbackApplied) {
+          img.dataset.fallbackApplied = 'true';
+          img.src = makeFallbackDataUrl(fallbackSvgs[i]);
+        }
+      });
+    }
+
+    // Carga individual al hacer clic en cada polaroid
+    document.querySelectorAll('.polaroid').forEach((card) => {
+      card.addEventListener('click', (e) => {
+        if (e.target.tagName === 'INPUT') return;
+        const input = card.querySelector('.single-photo-input');
+        input.click();
+      });
+    });
+
+    document.querySelectorAll('.single-photo-input').forEach((input) => {
+      input.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const idx = e.target.dataset.index;
+        const img = document.getElementById(`photo-${idx}`);
+        img.src = URL.createObjectURL(file);
+      });
+    });
+
+    // Carga múltiple (hasta 4 fotos)
+    document.getElementById('multi-photo-input').addEventListener('change', (e) => {
+      const files = Array.from(e.target.files).slice(0, 4);
+      files.forEach((file, i) => {
+        const img = document.getElementById(`photo-${i}`);
+        if (img) img.src = URL.createObjectURL(file);
+      });
+    });
+
+    /* ==========================================
+       2. NIEVE SUAVE EN CANVAS
+       ========================================== */
+    const snowCanvas = document.getElementById('snow-canvas');
+    const sCtx = snowCanvas.getContext('2d');
+    let snowflakes = [];
+
+    function resizeSnow() {
+      snowCanvas.width = window.innerWidth;
+      snowCanvas.height = window.innerHeight;
+      const count = Math.min(75, Math.floor(window.innerWidth / 16));
+      snowflakes = Array.from({ length: count }, () => ({
+        x: Math.random() * snowCanvas.width,
+        y: Math.random() * snowCanvas.height,
+        r: Math.random() * 2.6 + 1,
+        speed: Math.random() * 0.7 + 0.3,
+        drift: Math.random() * 0.6 - 0.3,
+        alpha: Math.random() * 0.55 + 0.25
+      }));
+    }
+
+    function animateSnow() {
+      sCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      for (const f of snowflakes) {
+        sCtx.beginPath();
+        sCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        sCtx.fillStyle = `rgba(255, 246, 233, ${f.alpha})`;
+        sCtx.fill();
+        f.y += f.speed;
+        f.x += f.drift;
+        if (f.y > snowCanvas.height + 5) {
+          f.y = -5;
+          f.x = Math.random() * snowCanvas.width;
+        }
+        if (f.x > snowCanvas.width + 5) f.x = -5;
+        if (f.x < -5) f.x = snowCanvas.width + 5;
+      }
+      requestAnimationFrame(animateSnow);
+    }
+
+    /* ==========================================
+       3. CONFETI EN CANVAS
+       ========================================== */
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const cCtx = confettiCanvas.getContext('2d');
+    let confettiPieces = [];
+
+    function resizeConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+
+    function launchConfetti(amount = 90) {
+      const colors = ['#f6c96b', '#ff6b81', '#fff6e9', '#c82e46', '#7ff0a4'];
+      for (let i = 0; i < amount; i++) {
+        confettiPieces.push({
+          x: confettiCanvas.width * Math.random(),
+          y: -20 - Math.random() * 120,
+          w: Math.random() * 9 + 4,
+          h: Math.random() * 6 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vy: Math.random() * 3.5 + 2.5,
+          vx: Math.random() * 4 - 2,
+          rot: Math.random() * 360,
+          vrot: Math.random() * 8 - 4
+        });
+      }
+    }
+
+    function animateConfetti() {
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiPieces = confettiPieces.filter((p) => p.y < confettiCanvas.height + 40);
+      for (const p of confettiPieces) {
+        cCtx.save();
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate((p.rot * Math.PI) / 180);
+        cCtx.fillStyle = p.color;
+        cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        cCtx.restore();
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vrot;
+      }
+      requestAnimationFrame(animateConfetti);
+    }
+
+    window.addEventListener('resize', () => {
+      resizeSnow();
+      resizeConfetti();
+    });
+
+    /* ==========================================
+       4. REVEAL ON SCROLL + BARRAS DE ESTADÍSTICAS
+       ========================================== */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          entry.target.querySelectorAll('.stat-fill').forEach((bar) => {
+            bar.style.width = bar.dataset.width;
+          });
+        }
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    /* ==========================================
+       5. COFRE INTERACTIVO
+       ========================================== */
+    const chestBtn = document.getElementById('chest-btn');
+    const chestVisual = document.getElementById('chest-visual');
+    const chestLabel = document.getElementById('chest-label');
+    const vouchersPanel = document.getElementById('vouchers-panel');
+
+    chestBtn.addEventListener('click', () => {
+      const isOpen = vouchersPanel.classList.toggle('open');
+      chestVisual.classList.toggle('chest-open', isOpen);
+      chestBtn.setAttribute('aria-expanded', String(isOpen));
+      chestLabel.textContent = isOpen
+        ? '[ Cofre abierto ✨ — tus cupones están listos ]'
+        : '[ Haz clic para abrir tu cofre de Navidad ]';
+      if (isOpen) launchConfetti(45);
+    });
+
+    /* ==========================================
+       6. ÁRBOL DE NAVIDAD INTERACTIVO (8 ESFERAS)
+       ========================================== */
+    const reasons = [
+      'Tu risa es literalmente mi sonido favorito en el mundo.',
+      'Por seguirme siempre la corriente y compartir millones de neuronas juntos.',
+      'Porque cada cita de nosotros se siente como una pelicula.',
+      'La paz infinita que siento cuando hablamos antes de dormir.',
+      'Lo bien que la pasamos jugando juntos cualquier cosa y sobre todo riendo.',
+      'Porque con una sola mirada tuya me arreglas cualquier día difícil.',
+      'Por compartir muchos dulces, momentos y sobretodo tiempo.',
+      'Porque contigo todo se siente más bonito, más cálido y más hogar.'
+    ];
+    const ornamentColors = ['#ff6b81', '#f6c96b', '#ff8fa3', '#ffd97d', '#e63946', '#f4a261', '#ff6b81', '#f6c96b'];
+    const litSet = new Set();
+    const lightsCounter = document.getElementById('lights-counter');
+    const reasonBadge = document.getElementById('reason-badge');
+    const reasonText = document.getElementById('reason-text');
+    const finalQuestionBox = document.getElementById('final-question-box');
+
+    document.querySelectorAll('.ornament').forEach((orb) => {
+      orb.addEventListener('click', () => {
+        const idx = Number(orb.dataset.reason);
+        orb.classList.add('lit');
+        orb.setAttribute('fill', ornamentColors[idx]);
+        litSet.add(idx);
+
+        lightsCounter.textContent = `${litSet.size}/8 luces encendidas`;
+        reasonBadge.textContent = `Razón #${idx + 1}`;
+        reasonText.textContent = reasons[idx];
+
+        if (litSet.size === 8 && finalQuestionBox.classList.contains('hidden')) {
+          finalQuestionBox.classList.remove('hidden');
+          launchConfetti(110);
+        }
+      });
+    });
+
+    document.getElementById('yes-btn').addEventListener('click', () => {
+      document.getElementById('yes-message').classList.remove('hidden');
+      launchConfetti(150);
+    });
+
+    const noBtn = document.getElementById('no-btn');
+    function dodgeNoButton() {
+      const dx = Math.floor(Math.random() * 140) - 70;
+      const dy = Math.floor(Math.random() * 60) - 30;
+      noBtn.style.transform = `translate(${dx}px, ${dy}px)`;
+    }
+    noBtn.addEventListener('mouseenter', dodgeNoButton);
+    noBtn.addEventListener('click', dodgeNoButton);
+
+    /* ==========================================
+       7. MINI-QUIZ DE 3 PREGUNTAS
+       ========================================== */
+    const quizData = [
+      {
+        q: '1. ¿Cuál es nuestro plan perfecto para un antojo de dulce?',
+        options: ['Gomitas o chocolate + Stranger Thinks', 'Ignorar el antojo (imposible)', 'Comer lechuga'],
+        reply: '¡Muy bien mi cielo! ❤️'
+      },
+      {
+        q: '2. ¿Qué pasa cuando hacemos llamadas en la noche?',
+        options: ['Colgamos en 5 minutos', 'Nos quedamos dormidos hablando con paz', 'Nos ponemos a estudiar cálculo'],
+        reply: 'Síí, 100% niveles de sueño en llamadas, pero no lo cambio por nada 📞✨'
+      },
+      {
+        q: '3. ¿Quién gana más puntos en nuestra historia?',
+        options: ['Juanda', 'Sofi', '¡Nosotros dos en equipo!'],
+        reply: 'Siempre ganamos cuando estamos juntos, mi compañera favorita 💖'
+      }
+    ];
+
+    let currentQ = 0;
+    const quizQ = document.getElementById('quiz-question');
+    const quizOptions = document.getElementById('quiz-options');
+    const quizFeedback = document.getElementById('quiz-feedback');
+    const quizProgress = document.getElementById('quiz-progress');
+    const quizNextBtn = document.getElementById('quiz-next-btn');
+
+    function renderQuiz() {
+      const item = quizData[currentQ];
+      quizQ.textContent = item.q;
+      quizFeedback.textContent = '';
+      quizNextBtn.classList.add('hidden');
+      quizProgress.textContent = `Pregunta ${currentQ + 1} de ${quizData.length}`;
+      quizOptions.innerHTML = '';
+
+      item.options.forEach((opt) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = opt;
+        btn.className = 'w-full text-left px-4 py-2.5 rounded-xl bg-white/10 hover:bg-amber-300/20 border border-amber-200/25 text-sm font-medium transition';
+        btn.addEventListener('click', () => {
+          quizFeedback.textContent = item.reply;
+          if (currentQ < quizData.length - 1) {
+            quizNextBtn.classList.remove('hidden');
+          } else {
+            quizProgress.textContent = '¡Quiz completado! 10/10 ❤️';
+          }
+        });
+        quizOptions.appendChild(btn);
+      });
+    }
+
+    quizNextBtn.addEventListener('click', () => {
+      if (currentQ < quizData.length - 1) {
+        currentQ++;
+        renderQuiz();
+      }
+    });
+
+    /* ==========================================
+       8. CARTA SECRETA CON EFECTO MÁQUINA DE ESCRIBIR
+       ========================================== */
+    const letterContent = `Amor de mi alma,
+
+Hoy es Navidad y solo quería regalarte un pedacito de todo lo bonito que me haces sentir. Gracias por cada risa, por cada aventura, por cada comida, por las fotos chistosas, por las partidas y por esas llamadas eternas donde hasta el silencio se siente bonito contigo.
+
+Me encanta la persona que eres y agradezco a Dios por hacernos coincidir contigo en esta vida. Sé que esta es solo una de muchas Navidades juntos, coleccionando recuerdos, canciones y motivos para seguir sonriendo.
+
+Nunca olvides lo hermosa que eres, lo valiente, lo luchadora, ten la certeza de que voy a cuidarte por toda mi vida, que te amare, valorare, respetare y mucho mas por toda la vida!
+
+Estamos destinados para estar juntos, naci para estar contigo, somos el uno para el otro!
+
+Feliz Navidad, mi amor. Te amo muchisimo. (Y te extraño como no te lo imaginas)`;
+
+    let typingTimer = null;
+    const openLetterBtn = document.getElementById('open-letter-btn');
+    const letterContainer = document.getElementById('letter-container');
+    const letterText = document.getElementById('letter-text');
+    const showFullBtn = document.getElementById('show-full-letter-btn');
+
+    function startTyping() {
+      clearInterval(typingTimer);
+      letterText.textContent = '';
+      let i = 0;
+      typingTimer = setInterval(() => {
+        if (i < letterContent.length) {
+          letterText.textContent += letterContent.charAt(i);
+          i++;
+        } else {
+          clearInterval(typingTimer);
+        }
+      }, 28);
+    }
+
+    openLetterBtn.addEventListener('click', () => {
+      letterContainer.classList.remove('hidden');
+      letterContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      startTyping();
+      launchConfetti(60);
+    });
+
+    showFullBtn.addEventListener('click', () => {
+      clearInterval(typingTimer);
+      letterText.textContent = letterContent;
+    });
+
+    /* ==========================================
+       INICIO
+       ========================================== */
+    window.addEventListener('load', () => {
+      resizeSnow();
+      resizeConfetti();
+      animateSnow();
+      animateConfetti();
+      renderQuiz();
+    });
+  </script>
+</body>
+</html>
